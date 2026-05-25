@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'multiple-choice-trainer-github',
+  appId: 'io.github.hussams.multiplechoicetrainer',
+  appName: 'Multiple Choice Trainer',
   webDir: 'dist'
 };
 
