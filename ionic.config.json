@@ -1,0 +1,7 @@
+{
+  "name": "multiple-choice-trainer-github",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
