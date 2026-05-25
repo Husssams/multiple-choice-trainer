@@ -11,6 +11,9 @@
 # production
 /dist
 
+# native platforms
+/android
+
 # misc
 .DS_Store
 .env.local
