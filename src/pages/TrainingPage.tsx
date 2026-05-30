@@ -1,4 +1,4 @@
-// Wir brauchen useState, um die ausgewählten Antworten zu speichern.
+// Wir brauchen useState, um ausgewählte Antworten und das Ergebnis zu speichern.
 import { useState } from 'react';
 
 // Wir importieren Ionic-Bausteine für Seite, Liste, Button und Checkboxen.
@@ -28,6 +28,9 @@ interface TrainingPageParams {
   moduleId: string;
 }
 
+// Dieser Typ beschreibt das Ergebnis nach dem Prüfen.
+type AnswerResult = 'correct' | 'wrong' | undefined;
+
 // Diese Komponente zeigt die Lernrunde.
 const TrainingPage: React.FC = () => {
   // Wir lesen moduleId aus der URL.
@@ -35,6 +38,9 @@ const TrainingPage: React.FC = () => {
 
   // selectedAnswerIds speichert die IDs der Antworten, die der Nutzer ausgewählt hat.
   const [selectedAnswerIds, setSelectedAnswerIds] = useState<string[]>([]);
+
+  // answerResult speichert, ob die Antwort richtig oder falsch war.
+  const [answerResult, setAnswerResult] = useState<AnswerResult>(undefined);
 
   // Wir suchen alle Fragen, die zu diesem Modul gehören.
   const moduleQuestions = sampleQuestions.filter(
@@ -46,6 +52,11 @@ const TrainingPage: React.FC = () => {
 
   // Diese Funktion wird ausgeführt, wenn der Nutzer eine Checkbox anklickt.
   const handleAnswerSelection = (answerId: string, checked: boolean) => {
+    // Wenn schon geprüft wurde, soll man die Auswahl erstmal nicht mehr ändern.
+    if (answerResult !== undefined) {
+      return;
+    }
+
     // Wenn die Checkbox aktiviert wurde, fügen wir die Antwort-ID zur Liste hinzu.
     if (checked) {
       setSelectedAnswerIds([...selectedAnswerIds, answerId]);
@@ -56,6 +67,36 @@ const TrainingPage: React.FC = () => {
     setSelectedAnswerIds(
       selectedAnswerIds.filter((selectedAnswerId) => selectedAnswerId !== answerId)
     );
+  };
+
+  // Diese Funktion prüft, ob die ausgewählten Antworten richtig sind.
+  const handleCheckAnswer = () => {
+    // Falls keine Frage existiert, machen wir nichts.
+    if (!currentQuestion) {
+      return;
+    }
+
+    // Wir holen alle richtigen Antwort-IDs.
+    const correctAnswerIds = currentQuestion.answerOptions
+      .filter((answerOption) => answerOption.isCorrect)
+      .map((answerOption) => answerOption.id);
+
+    // Anzahl der ausgewählten Antworten muss gleich sein.
+    const hasCorrectCount = selectedAnswerIds.length === correctAnswerIds.length;
+
+    // Jede ausgewählte Antwort muss in den richtigen Antworten enthalten sein.
+    const hasOnlyCorrectAnswers = selectedAnswerIds.every((selectedAnswerId) =>
+      correctAnswerIds.includes(selectedAnswerId)
+    );
+
+    // Nur wenn beides stimmt, ist die Antwort komplett richtig.
+    if (hasCorrectCount && hasOnlyCorrectAnswers) {
+      setAnswerResult('correct');
+      return;
+    }
+
+    // Sonst ist die Antwort falsch.
+    setAnswerResult('wrong');
   };
 
   // Wenn es keine Frage für dieses Modul gibt, zeigen wir einen Hinweis.
@@ -119,6 +160,25 @@ const TrainingPage: React.FC = () => {
 
         {/* Hier zeigen wir nur zum Test, welche Antworten gerade ausgewählt sind. */}
         <p>Ausgewählte Antworten: {selectedAnswerIds.length}</p>
+
+        {/* Dieser Button prüft die Antwort. */}
+        <IonButton
+          expand="block"
+          onClick={handleCheckAnswer}
+          disabled={selectedAnswerIds.length === 0 || answerResult !== undefined}
+        >
+          Antwort prüfen
+        </IonButton>
+
+        {/* Wenn die Antwort richtig war, zeigen wir diesen Text. */}
+        {answerResult === 'correct' && (
+          <p>Richtig!</p>
+        )}
+
+        {/* Wenn die Antwort falsch war, zeigen wir diesen Text. */}
+        {answerResult === 'wrong' && (
+          <p>Falsch.</p>
+        )}
 
         {/* Zurück zur Modulübersicht. */}
         <IonButton expand="block" fill="outline" routerLink="/modules">
