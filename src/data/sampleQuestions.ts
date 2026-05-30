@@ -54,6 +54,49 @@ export const sampleQuestions: Question[] = [
       'SELECT, INSERT, UPDATE und DELETE arbeiten mit Daten. CREATE TABLE gehört zur Data Definition Language.',
   },
   {
+    // Eindeutige ID der zweiten Datenbank-Frage.
+    id: 'db-question-2',
+
+    // Diese Frage gehört auch zum Modul "Datenbanken".
+    moduleId: 'databases',
+
+    // Text der Frage.
+    text: 'Welche Aussagen über einen Primary Key sind richtig?',
+
+    // Antwortmöglichkeiten der Frage.
+    answerOptions: [
+      {
+        // Ein Primary Key identifiziert Datensätze eindeutig.
+        id: 'db-question-2-answer-1',
+        text: 'Ein Primary Key identifiziert einen Datensatz eindeutig.',
+        isCorrect: true,
+      },
+      {
+        // Ein Primary Key darf normalerweise nicht NULL sein.
+        id: 'db-question-2-answer-2',
+        text: 'Ein Primary Key darf NULL sein.',
+        isCorrect: false,
+      },
+      {
+        // Ein Primary Key kann aus mehreren Spalten bestehen.
+        id: 'db-question-2-answer-3',
+        text: 'Ein Primary Key kann aus mehreren Spalten bestehen.',
+        isCorrect: true,
+      },
+      {
+        // Eine Tabelle hat normalerweise nur einen Primary Key.
+        id: 'db-question-2-answer-4',
+        text: 'Eine Tabelle kann beliebig viele Primary Keys haben.',
+        isCorrect: false,
+      },
+    ],
+
+    // Erklärung, die später nach der Antwort angezeigt wird.
+    explanation:
+      'Ein Primary Key identifiziert Datensätze eindeutig und kann aus mehreren Spalten bestehen. Er darf normalerweise nicht NULL sein.',
+  },
+  
+  {
     id: 'java-question-1',
     moduleId: 'java',
     text: 'Welche Aussagen über Java sind richtig?',
@@ -78,6 +121,8 @@ export const sampleQuestions: Question[] = [
         text: 'Java unterstützt Vererbung.',
         isCorrect: true,
       },
+
+
     ],
     explanation:
       'Java ist objektorientiert, verwendet Klassen und unterstützt Vererbung. Java-Code läuft normalerweise auf der JVM.',

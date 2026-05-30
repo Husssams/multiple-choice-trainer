@@ -1,4 +1,4 @@
-// Wir brauchen useState, um ausgewählte Antworten und das Ergebnis zu speichern.
+// Wir brauchen useState, um ausgewählte Antworten, Ergebnis und aktuelle Frage zu speichern.
 import { useState } from 'react';
 
 // Wir importieren Ionic-Bausteine für Seite, Liste, Button und Checkboxen.
@@ -36,6 +36,9 @@ const TrainingPage: React.FC = () => {
   // Wir lesen moduleId aus der URL.
   const { moduleId } = useParams<TrainingPageParams>();
 
+  // currentQuestionIndex sagt, welche Frage gerade angezeigt wird.
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+
   // selectedAnswerIds speichert die IDs der Antworten, die der Nutzer ausgewählt hat.
   const [selectedAnswerIds, setSelectedAnswerIds] = useState<string[]>([]);
 
@@ -47,12 +50,12 @@ const TrainingPage: React.FC = () => {
     (question) => question.moduleId === moduleId
   );
 
-  // Wir nehmen erstmal nur die erste Frage.
-  const currentQuestion = moduleQuestions[0];
+  // Wir nehmen die aktuelle Frage aus der Liste.
+  const currentQuestion = moduleQuestions[currentQuestionIndex];
 
   // Diese Funktion wird ausgeführt, wenn der Nutzer eine Checkbox anklickt.
   const handleAnswerSelection = (answerId: string, checked: boolean) => {
-    // Wenn schon geprüft wurde, soll man die Auswahl erstmal nicht mehr ändern.
+    // Wenn schon geprüft wurde, soll man die Auswahl nicht mehr ändern.
     if (answerResult !== undefined) {
       return;
     }
@@ -99,22 +102,34 @@ const TrainingPage: React.FC = () => {
     setAnswerResult('wrong');
   };
 
+  // Diese Funktion geht zur nächsten Frage.
+  const handleNextQuestion = () => {
+    // Wir erhöhen den Index, damit die nächste Frage angezeigt wird.
+    setCurrentQuestionIndex(currentQuestionIndex + 1);
+
+    // Für die neue Frage leeren wir die ausgewählten Antworten.
+    setSelectedAnswerIds([]);
+
+    // Für die neue Frage löschen wir das alte Ergebnis.
+    setAnswerResult(undefined);
+  };
+
   // Wenn es keine Frage für dieses Modul gibt, zeigen wir einen Hinweis.
   if (!currentQuestion) {
     return (
       <IonPage>
         <IonHeader>
           <IonToolbar>
-            <IonTitle>Training</IonTitle>
+            <IonTitle>Training beendet</IonTitle>
           </IonToolbar>
         </IonHeader>
 
         <IonContent className="ion-padding">
-          <h1>Keine Fragen vorhanden</h1>
+          <h1>Training beendet</h1>
 
-          <p>Für dieses Modul gibt es noch keine Fragen.</p>
+          <p>Es gibt keine weiteren Fragen in diesem Modul.</p>
 
-          <IonButton expand="block" fill="outline" routerLink="/modules">
+          <IonButton expand="block" routerLink="/modules">
             Zurück zur Modulübersicht
           </IonButton>
         </IonContent>
@@ -136,6 +151,11 @@ const TrainingPage: React.FC = () => {
       <IonContent className="ion-padding">
         {/* Wir zeigen, für welches Modul das Training läuft. */}
         <p>Modul: {moduleId}</p>
+
+        {/* Wir zeigen die aktuelle Position, zum Beispiel Frage 1 von 2. */}
+        <p>
+          Frage {currentQuestionIndex + 1} von {moduleQuestions.length}
+        </p>
 
         {/* Hier steht die aktuelle Frage. */}
         <h1>{currentQuestion.text}</h1>
@@ -202,6 +222,13 @@ const TrainingPage: React.FC = () => {
             {/* Hier steht die Erklärung aus sampleQuestions.ts. */}
             <p>{currentQuestion.explanation}</p>
           </div>
+        )}
+
+        {/* Nach dem Prüfen kann der Nutzer zur nächsten Frage gehen. */}
+        {answerResult !== undefined && (
+          <IonButton expand="block" onClick={handleNextQuestion}>
+            Weiter
+          </IonButton>
         )}
 
         {/* Zurück zur Modulübersicht. */}
