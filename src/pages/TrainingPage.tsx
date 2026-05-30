@@ -1,10 +1,9 @@
 // Wir brauchen useState, um Zustand in der Seite zu speichern.
 import { useState } from 'react';
 
-// Wir importieren Ionic-Bausteine für Seite, Liste, Button und Checkboxen.
+// Wir importieren Ionic-Bausteine für Seite, Liste und Buttons.
 import {
   IonButton,
-  IonCheckbox,
   IonContent,
   IonHeader,
   IonItem,
@@ -21,6 +20,9 @@ import { useParams } from 'react-router-dom';
 // Wir importieren unsere Beispielfragen.
 import { sampleQuestions } from '../data/sampleQuestions';
 
+// Wir importieren die neue Komponente für Frage und Antworten.
+import QuestionCard from '../components/QuestionCard';
+
 // Das ist die Form der URL-Parameter.
 // Beispiel: /training/databases
 interface TrainingPageParams {
@@ -31,7 +33,7 @@ interface TrainingPageParams {
 // Dieser Typ beschreibt das Ergebnis nach dem Prüfen.
 type AnswerResult = 'correct' | 'wrong' | undefined;
 
-// Diese Komponente zeigt die Lernrunde.
+// Diese Komponente steuert die Lernrunde.
 const TrainingPage: React.FC = () => {
   // Wir lesen moduleId aus der URL.
   const { moduleId } = useParams<TrainingPageParams>();
@@ -177,26 +179,13 @@ const TrainingPage: React.FC = () => {
           Frage {currentQuestionIndex + 1} von {moduleQuestions.length}
         </p>
 
-        {/* Hier steht die aktuelle Frage. */}
-        <h1>{currentQuestion.text}</h1>
-
-        {/* Hier zeigen wir alle Antwortmöglichkeiten. */}
-        <IonList>
-          {currentQuestion.answerOptions.map((answerOption) => (
-            // Jede Antwort wird als Listenelement mit Checkbox angezeigt.
-            <IonItem key={answerOption.id}>
-              {/* Diese Checkbox kann vom Nutzer ausgewählt werden. */}
-              <IonCheckbox
-                checked={selectedAnswerIds.includes(answerOption.id)}
-                onIonChange={(event) =>
-                  handleAnswerSelection(answerOption.id, event.detail.checked)
-                }
-              >
-                {answerOption.text}
-              </IonCheckbox>
-            </IonItem>
-          ))}
-        </IonList>
+        {/* QuestionCard zeigt Fragetext und Antwortmöglichkeiten. */}
+        <QuestionCard
+          question={currentQuestion}
+          selectedAnswerIds={selectedAnswerIds}
+          answerResult={answerResult}
+          onAnswerSelection={handleAnswerSelection}
+        />
 
         {/* Hier zeigen wir nur zum Test, wie viele Antworten ausgewählt sind. */}
         <p>Ausgewählte Antworten: {selectedAnswerIds.length}</p>
