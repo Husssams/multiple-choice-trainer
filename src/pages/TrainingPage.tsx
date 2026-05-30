@@ -1,14 +1,11 @@
 // Wir brauchen useState, um Zustand in der Seite zu speichern.
 import { useState } from 'react';
 
-// Wir importieren Ionic-Bausteine für Seite, Liste und Buttons.
+// Wir importieren Ionic-Bausteine für Seite und Buttons.
 import {
   IonButton,
   IonContent,
   IonHeader,
-  IonItem,
-  IonLabel,
-  IonList,
   IonPage,
   IonTitle,
   IonToolbar,
@@ -22,6 +19,9 @@ import { sampleQuestions } from '../data/sampleQuestions';
 
 // Wir importieren die neue Komponente für Frage und Antworten.
 import QuestionCard from '../components/QuestionCard';
+
+// Wir importieren die Komponente für das Feedback nach der Antwortprüfung.
+import FeedbackPanel from '../components/FeedbackPanel';
 
 // Das ist die Form der URL-Parameter.
 // Beispiel: /training/databases
@@ -199,39 +199,11 @@ const TrainingPage: React.FC = () => {
           Antwort prüfen
         </IonButton>
 
-        {/* Wenn die Antwort richtig war, zeigen wir diesen Text. */}
-        {answerResult === 'correct' && (
-          <p>Richtig!</p>
-        )}
-
-        {/* Wenn die Antwort falsch war, zeigen wir die richtigen Antworten und die Erklärung. */}
-        {answerResult === 'wrong' && (
-          <div>
-            {/* Kurzes Feedback für den Nutzer. */}
-            <p>Falsch.</p>
-
-            {/* Überschrift für die richtige Lösung. */}
-            <h2>Richtige Antworten:</h2>
-
-            {/* Liste mit allen richtigen Antworten. */}
-            <IonList>
-              {currentQuestion.answerOptions
-                .filter((answerOption) => answerOption.isCorrect)
-                .map((answerOption) => (
-                  // Jede richtige Antwort wird als Listenelement angezeigt.
-                  <IonItem key={answerOption.id}>
-                    <IonLabel>{answerOption.text}</IonLabel>
-                  </IonItem>
-                ))}
-            </IonList>
-
-            {/* Erklärung zur Frage. */}
-            <h2>Erklärung:</h2>
-
-            {/* Hier steht die Erklärung aus sampleQuestions.ts. */}
-            <p>{currentQuestion.explanation}</p>
-          </div>
-        )}
+        {/* FeedbackPanel zeigt nach dem Prüfen "Richtig" oder "Falsch" mit Lösung. */}
+        <FeedbackPanel
+          question={currentQuestion}
+          answerResult={answerResult}
+        />
 
         {/* Nach dem Prüfen kann der Nutzer zur nächsten Frage gehen. */}
         {answerResult !== undefined && (
