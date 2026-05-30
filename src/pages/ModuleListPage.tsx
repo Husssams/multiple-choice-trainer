@@ -1,4 +1,7 @@
-// Wir importieren Ionic-Bausteine für eine Seite und eine Liste.
+// Wir brauchen useState, um den Suchtext zu speichern.
+import { useState } from 'react';
+
+// Wir importieren Ionic-Bausteine für Seite, Liste und Suchfeld.
 import {
   IonContent,
   IonHeader,
@@ -6,6 +9,7 @@ import {
   IonLabel,
   IonList,
   IonPage,
+  IonSearchbar,
   IonTitle,
   IonToolbar,
 } from '@ionic/react';
@@ -15,6 +19,14 @@ import { sampleModules } from '../data/sampleModules';
 
 // Diese Komponente zeigt die Seite "Module anzeigen".
 const ModuleListPage: React.FC = () => {
+  // searchText speichert, was der Nutzer in das Suchfeld schreibt.
+  const [searchText, setSearchText] = useState('');
+
+  // Hier filtern wir die Module nach dem Suchtext.
+  const filteredModules = sampleModules.filter((module) =>
+    module.title.toLowerCase().includes(searchText.toLowerCase())
+  );
+
   return (
     // IonPage ist der Container für eine ganze Ionic-Seite.
     <IonPage>
@@ -29,16 +41,23 @@ const ModuleListPage: React.FC = () => {
       <IonContent className="ion-padding">
         <h1>Module anzeigen</h1>
 
-        {/* Wenn keine Module vorhanden sind, zeigen wir einen Hinweis. */}
-        {sampleModules.length === 0 && (
-          <p>Keine Module vorhanden.</p>
+        {/* Suchfeld für Module. */}
+        <IonSearchbar
+          value={searchText}
+          placeholder="Modul suchen"
+          onIonInput={(event) => setSearchText(event.detail.value ?? '')}
+        />
+
+        {/* Wenn keine Module gefunden wurden, zeigen wir einen Hinweis. */}
+        {filteredModules.length === 0 && (
+          <p>Keine Module gefunden.</p>
         )}
 
-        {/* Wenn Module vorhanden sind, zeigen wir eine Liste. */}
-        {sampleModules.length > 0 && (
+        {/* Wenn Module gefunden wurden, zeigen wir eine Liste. */}
+        {filteredModules.length > 0 && (
           <IonList>
-            {/* Wir gehen durch alle Module und erzeugen für jedes Modul ein Listenelement. */}
-            {sampleModules.map((module) => (
+            {/* Wir gehen durch alle gefilterten Module. */}
+            {filteredModules.map((module) => (
               // key hilft React, Listenelemente eindeutig zu erkennen.
               <IonItem key={module.id}>
                 <IonLabel>
