@@ -65,7 +65,8 @@ const ModuleDetailPage: React.FC = () => {
 
         <p>{module.description}</p>
 
-        <IonButton expand="block">
+        /* Dieser Button öffnet die Trainingsseite für dieses Modul. */
+        <IonButton expand="block" routerLink={`/training/${module.id}`}>
           Lernen starten
         </IonButton>
 

@@ -7,6 +7,8 @@ import StatisticsPage from './pages/StatisticsPage';
 import AchievementsPage from './pages/AchievementsPage';
 // Diese Seite zeigt Details zu einem einzelnen Modul.
 import ModuleDetailPage from './pages/ModuleDetailPage';
+// Diese Seite zeigt später die Lernrunde für ein Modul.
+import TrainingPage from './pages/TrainingPage';
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
@@ -55,6 +57,11 @@ const App: React.FC = () => (
         {/* Diese Route öffnet die Detailseite für ein einzelnes Modul. */}
         <Route exact path="/modules/:moduleId">
           <ModuleDetailPage />
+        </Route>
+
+        {/* Diese Route öffnet die Trainingsseite für ein Modul. */}
+        <Route exact path="/training/:moduleId">
+          <TrainingPage />
         </Route>
 
         <Route exact path="/statistics">
