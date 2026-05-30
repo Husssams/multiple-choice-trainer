@@ -59,7 +59,8 @@ const ModuleListPage: React.FC = () => {
             {/* Wir gehen durch alle gefilterten Module. */}
             {filteredModules.map((module) => (
               // key hilft React, Listenelemente eindeutig zu erkennen.
-              <IonItem key={module.id}>
+              /* Wenn man auf ein Modul tippt, öffnet sich die Detailseite dieses Moduls. */
+              <IonItem key={module.id} button routerLink={`/modules/${module.id}`}>
                 <IonLabel>
                   {/* Titel des Moduls. */}
                   <h2>{module.title}</h2>

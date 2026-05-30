@@ -5,6 +5,8 @@ import Home from './pages/Home';
 import ModuleListPage from './pages/ModuleListPage';
 import StatisticsPage from './pages/StatisticsPage';
 import AchievementsPage from './pages/AchievementsPage';
+// Diese Seite zeigt Details zu einem einzelnen Modul.
+import ModuleDetailPage from './pages/ModuleDetailPage';
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
@@ -48,6 +50,11 @@ const App: React.FC = () => (
 
         <Route exact path="/modules">
           <ModuleListPage />
+        </Route>
+
+        {/* Diese Route öffnet die Detailseite für ein einzelnes Modul. */}
+        <Route exact path="/modules/:moduleId">
+          <ModuleDetailPage />
         </Route>
 
         <Route exact path="/statistics">
