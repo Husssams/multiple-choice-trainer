@@ -1,4 +1,4 @@
-// Wir brauchen useState, um ausgewählte Antworten, Ergebnis und aktuelle Frage zu speichern.
+// Wir brauchen useState, um Zustand in der Seite zu speichern.
 import { useState } from 'react';
 
 // Wir importieren Ionic-Bausteine für Seite, Liste, Button und Checkboxen.
@@ -44,6 +44,12 @@ const TrainingPage: React.FC = () => {
 
   // answerResult speichert, ob die Antwort richtig oder falsch war.
   const [answerResult, setAnswerResult] = useState<AnswerResult>(undefined);
+
+  // correctAnswerCount zählt richtige Antworten in dieser Runde.
+  const [correctAnswerCount, setCorrectAnswerCount] = useState(0);
+
+  // wrongAnswerCount zählt falsche Antworten in dieser Runde.
+  const [wrongAnswerCount, setWrongAnswerCount] = useState(0);
 
   // Wir suchen alle Fragen, die zu diesem Modul gehören.
   const moduleQuestions = sampleQuestions.filter(
@@ -95,11 +101,18 @@ const TrainingPage: React.FC = () => {
     // Nur wenn beides stimmt, ist die Antwort komplett richtig.
     if (hasCorrectCount && hasOnlyCorrectAnswers) {
       setAnswerResult('correct');
+
+      // Wir erhöhen die Anzahl richtiger Antworten.
+      setCorrectAnswerCount(correctAnswerCount + 1);
+
       return;
     }
 
     // Sonst ist die Antwort falsch.
     setAnswerResult('wrong');
+
+    // Wir erhöhen die Anzahl falscher Antworten.
+    setWrongAnswerCount(wrongAnswerCount + 1);
   };
 
   // Diese Funktion geht zur nächsten Frage.
@@ -114,7 +127,7 @@ const TrainingPage: React.FC = () => {
     setAnswerResult(undefined);
   };
 
-  // Wenn es keine Frage für dieses Modul gibt, zeigen wir einen Hinweis.
+  // Wenn keine Frage mehr da ist, ist das Training beendet.
   if (!currentQuestion) {
     return (
       <IonPage>
@@ -127,7 +140,14 @@ const TrainingPage: React.FC = () => {
         <IonContent className="ion-padding">
           <h1>Training beendet</h1>
 
-          <p>Es gibt keine weiteren Fragen in diesem Modul.</p>
+          {/* Gesamtzahl der Fragen in dieser Lernrunde. */}
+          <p>Fragen gesamt: {moduleQuestions.length}</p>
+
+          {/* Anzahl richtiger Antworten. */}
+          <p>Richtig: {correctAnswerCount}</p>
+
+          {/* Anzahl falscher Antworten. */}
+          <p>Falsch: {wrongAnswerCount}</p>
 
           <IonButton expand="block" routerLink="/modules">
             Zurück zur Modulübersicht
@@ -178,7 +198,7 @@ const TrainingPage: React.FC = () => {
           ))}
         </IonList>
 
-        {/* Hier zeigen wir nur zum Test, welche Antworten gerade ausgewählt sind. */}
+        {/* Hier zeigen wir nur zum Test, wie viele Antworten ausgewählt sind. */}
         <p>Ausgewählte Antworten: {selectedAnswerIds.length}</p>
 
         {/* Dieser Button prüft die Antwort. */}
