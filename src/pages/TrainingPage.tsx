@@ -175,9 +175,33 @@ const TrainingPage: React.FC = () => {
           <p>Richtig!</p>
         )}
 
-        {/* Wenn die Antwort falsch war, zeigen wir diesen Text. */}
+        {/* Wenn die Antwort falsch war, zeigen wir die richtigen Antworten und die Erklärung. */}
         {answerResult === 'wrong' && (
-          <p>Falsch.</p>
+          <div>
+            {/* Kurzes Feedback für den Nutzer. */}
+            <p>Falsch.</p>
+
+            {/* Überschrift für die richtige Lösung. */}
+            <h2>Richtige Antworten:</h2>
+
+            {/* Liste mit allen richtigen Antworten. */}
+            <IonList>
+              {currentQuestion.answerOptions
+                .filter((answerOption) => answerOption.isCorrect)
+                .map((answerOption) => (
+                  // Jede richtige Antwort wird als Listenelement angezeigt.
+                  <IonItem key={answerOption.id}>
+                    <IonLabel>{answerOption.text}</IonLabel>
+                  </IonItem>
+                ))}
+            </IonList>
+
+            {/* Erklärung zur Frage. */}
+            <h2>Erklärung:</h2>
+
+            {/* Hier steht die Erklärung aus sampleQuestions.ts. */}
+            <p>{currentQuestion.explanation}</p>
+          </div>
         )}
 
         {/* Zurück zur Modulübersicht. */}
