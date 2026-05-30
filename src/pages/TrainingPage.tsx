@@ -1,6 +1,10 @@
-// Wir importieren Ionic-Bausteine für eine Seite und eine Liste.
+// Wir brauchen useState, um die ausgewählten Antworten zu speichern.
+import { useState } from 'react';
+
+// Wir importieren Ionic-Bausteine für Seite, Liste, Button und Checkboxen.
 import {
   IonButton,
+  IonCheckbox,
   IonContent,
   IonHeader,
   IonItem,
@@ -24,10 +28,13 @@ interface TrainingPageParams {
   moduleId: string;
 }
 
-// Diese Komponente zeigt später die Lernrunde.
+// Diese Komponente zeigt die Lernrunde.
 const TrainingPage: React.FC = () => {
   // Wir lesen moduleId aus der URL.
   const { moduleId } = useParams<TrainingPageParams>();
+
+  // selectedAnswerIds speichert die IDs der Antworten, die der Nutzer ausgewählt hat.
+  const [selectedAnswerIds, setSelectedAnswerIds] = useState<string[]>([]);
 
   // Wir suchen alle Fragen, die zu diesem Modul gehören.
   const moduleQuestions = sampleQuestions.filter(
@@ -36,6 +43,20 @@ const TrainingPage: React.FC = () => {
 
   // Wir nehmen erstmal nur die erste Frage.
   const currentQuestion = moduleQuestions[0];
+
+  // Diese Funktion wird ausgeführt, wenn der Nutzer eine Checkbox anklickt.
+  const handleAnswerSelection = (answerId: string, checked: boolean) => {
+    // Wenn die Checkbox aktiviert wurde, fügen wir die Antwort-ID zur Liste hinzu.
+    if (checked) {
+      setSelectedAnswerIds([...selectedAnswerIds, answerId]);
+      return;
+    }
+
+    // Wenn die Checkbox deaktiviert wurde, entfernen wir die Antwort-ID aus der Liste.
+    setSelectedAnswerIds(
+      selectedAnswerIds.filter((selectedAnswerId) => selectedAnswerId !== answerId)
+    );
+  };
 
   // Wenn es keine Frage für dieses Modul gibt, zeigen wir einen Hinweis.
   if (!currentQuestion) {
@@ -81,12 +102,23 @@ const TrainingPage: React.FC = () => {
         {/* Hier zeigen wir alle Antwortmöglichkeiten. */}
         <IonList>
           {currentQuestion.answerOptions.map((answerOption) => (
-            // Jede Antwort wird als Listenelement angezeigt.
+            // Jede Antwort wird als Listenelement mit Checkbox angezeigt.
             <IonItem key={answerOption.id}>
-              <IonLabel>{answerOption.text}</IonLabel>
+              {/* Diese Checkbox kann vom Nutzer ausgewählt werden. */}
+              <IonCheckbox
+                checked={selectedAnswerIds.includes(answerOption.id)}
+                onIonChange={(event) =>
+                  handleAnswerSelection(answerOption.id, event.detail.checked)
+                }
+              >
+                {answerOption.text}
+              </IonCheckbox>
             </IonItem>
           ))}
         </IonList>
+
+        {/* Hier zeigen wir nur zum Test, welche Antworten gerade ausgewählt sind. */}
+        <p>Ausgewählte Antworten: {selectedAnswerIds.length}</p>
 
         {/* Zurück zur Modulübersicht. */}
         <IonButton expand="block" fill="outline" routerLink="/modules">
